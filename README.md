@@ -35,6 +35,8 @@ The mobile layout stacks current conditions, the map, and station readings in a 
 - **A phone-friendly display.** Responsive layouts and optional home-screen installation through the PWA; no separate mobile app is required.
 - **Useful visibility behind the scenes.** Source freshness, collection failures, scheduler heartbeat, release identity, and diagnostics in authenticated administration.
 
+The Wind tile scales its readings and compass to the space available. **Avg 10m** uses the station-reported average when available. Otherwise, it averages recorded wind speeds from the same station over the 10 minutes ending at the latest observation. The metric appears once at least two speed readings are available, or as soon as the station reports its own average.
+
 Available readings depend on the station's sensors and API payload. Collection runs every minute; the browser normally refreshes from the local application once a minute. This is polling, rather than a streaming connection to the station.
 
 ## Third-Party Environmental Sensor Integration

@@ -58,6 +58,22 @@ class ObservationRepository
         return app(PrimaryWeatherStore::class)->observations()->latestFirst()->first();
     }
 
+    public function windAverage10m(Observation $latest): ?float
+    {
+        if ($latest->wind_speed_avg_10m !== null) {
+            return $latest->wind_speed_avg_10m;
+        }
+
+        // Use recorded wind speeds when the station does not send its own average.
+        $speeds = app(PrimaryWeatherStore::class)->observations()
+            ->where('device_mac', $latest->device_mac)
+            ->whereBetween('observed_at', [$latest->observed_at->copy()->subMinutes(10), $latest->observed_at])
+            ->whereNotNull('wind_speed')
+            ->pluck('wind_speed');
+
+        return $speeds->count() >= 2 ? $speeds->avg() : null;
+    }
+
     /**
      * The observation nearest to a target time, within a tolerance window.
      * Used by trend calculations to find "the reading ~1 hour ago".

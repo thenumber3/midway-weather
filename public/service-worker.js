@@ -1,12 +1,12 @@
 'use strict';
 
-var CACHE_NAME = 'midway-shell-v23';
+var CACHE_NAME = 'midway-shell-v24';
 var SCOPE_URL = self.registration.scope;
 var SHELL_PATHS = [
     'manifest.webmanifest',
-    'display/app.css?v=21',
-    'display/app.js?v=16',
-    'display/atmosphere.css?v=1',
+    'display/app.css?v=22',
+    'display/app.js?v=17',
+    'display/atmosphere.css?v=2',
     'display/atmosphere.js?v=1',
     'display/pwa.js?v=6',
     'display/themes/october-fall.css?v=2',

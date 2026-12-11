@@ -220,7 +220,7 @@ class DisplayPresenter
                 'direction_abbr' => Compass::abbreviation($latest->wind_direction),
                 'direction_name' => Compass::fullName($latest->wind_direction),
                 'avg_2m' => $latest->wind_speed_avg_2m,
-                'avg_10m' => $latest->wind_speed_avg_10m,
+                'avg_10m' => $this->observations->windAverage10m($latest),
                 'max_daily_gust' => $latest->max_daily_gust,
             ],
             'pressure' => [

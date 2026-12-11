@@ -523,34 +523,7 @@ ol { list-style: none; }
 .metric-subs dd { color: var(--ink); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .metric-subs dd small { color: var(--ink-dim); font-size: 14px; font-weight: 500; }
 .metric > .metric-subs { margin-top: auto; }
-.metric--wind .metric-body { position: relative; min-height: 135px; align-items: flex-start; }
-.metric--wind .metric-value,
 .metric--rain .metric-value { font-size: 66px; }
-.metric--wind .metric-unit { padding-top: 29px; }
-.wind-copy { margin-top: 39px; }
-.wind-from { color: var(--ink-dim); font-size: 20px; white-space: nowrap; }
-.wind-from strong { color: var(--ink); }
-.wind-compass {
-    position: absolute;
-    top: -22px;
-    right: 0;
-    width: 132px;
-    height: 132px;
-    border: 4px solid rgba(173, 215, 239, 0.42);
-    border-radius: 50%;
-}
-.wind-compass::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(173, 215, 239, 0.12); border-radius: 50%; }
-.wind-cardinal { position: absolute; z-index: 2; color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1; }
-.wind-cardinal--n { top: -7px; left: 50%; transform: translateX(-50%); background: #0b4971; padding: 0 4px; }
-.wind-cardinal--e { right: -6px; top: 50%; transform: translateY(-50%); background: #0a456c; padding: 3px 0; }
-.wind-cardinal--s { bottom: -7px; left: 50%; transform: translateX(-50%); background: #063657; padding: 0 4px; }
-.wind-cardinal--w { left: -8px; top: 50%; transform: translateY(-50%); background: #0b486f; padding: 3px 0; }
-.wind-tick { position: absolute; width: 7px; height: 2px; background: rgba(215, 236, 247, 0.56); }
-.wind-tick--ne { top: 21px; right: 21px; transform: rotate(-45deg); }
-.wind-tick--se { right: 21px; bottom: 21px; transform: rotate(45deg); }
-.wind-tick--sw { left: 21px; bottom: 21px; transform: rotate(-45deg); }
-.wind-tick--nw { top: 21px; left: 21px; transform: rotate(45deg); }
-.wind-arrow { position: absolute; z-index: 3; top: 50%; left: 50%; width: 62px; height: 62px; color: var(--accent); transform-origin: 50% 50%; }
 .metric--rain .metric-body { margin-top: 25px; }
 .metric--rain .metric-foot { position: relative; z-index: 1; border-top: 1px solid rgba(139, 203, 235, 0.13); padding-top: 16px; }
 .metric--rain[data-raining="true"] { border-color: var(--rain); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 22px rgba(85,200,255,.12); }
@@ -941,7 +914,6 @@ ol { list-style: none; }
     .metric--wind,
     .metric--rain { padding: 16px 18px; }
     .metric-value { font-size: clamp(2rem, 9vw, 3.25rem); }
-    .metric--wind .metric-value,
     .metric--rain .metric-value { font-size: clamp(2.5rem, 12vw, 4.125rem); }
     .metric--humidity .metric-value,
     .metric--pressure .metric-value,
@@ -1075,10 +1047,6 @@ ol { list-style: none; }
  .configured-layout .metric{padding:16px}
  .configured-layout .metric-value{font-size:46px}
  .configured-layout .metric-unit{padding-top:0}
- .configured-layout .metric--wind .metric-body{display:flex;align-items:center;gap:12px}
- .configured-layout .wind-compass{width:72px;height:72px;margin:0 8px 0 auto;flex-shrink:0}
- .configured-layout .wind-cardinal{font-size:12px}
- .configured-layout .wind-arrow{width:44px;height:44px}
  .configured-layout .metric-foot{padding-top:6px}
  .configured-layout .metric-subs dd{font-size:22px}
  .configured-layout .metric-subs dt{font-size:14px}
@@ -1110,9 +1078,6 @@ ol { list-style: none; }
 
 @media(min-width:1025px){
  .configured-layout [data-tile]{container-type:size;container-name:weather-tile}
- .configured-layout .metric--wind .metric-body{min-height:0}
- .configured-layout .wind-compass{position:relative;top:auto;right:auto}
- .configured-layout .wind-copy{margin-top:0}
 }
 /* Size content from the tile's actual width AND height, so removing tiles
    enlarges their contents without overflowing narrow or short grid cells. */
@@ -1141,21 +1106,16 @@ ol { list-style: none; }
     .configured-layout .metric-body,
     .configured-layout .metric--rain .metric-body { margin-top: auto; margin-bottom: auto; gap: calc(8 * var(--metric-scale)); }
     .configured-layout .metric-value { font-size: calc(46 * var(--metric-scale)); }
-    .configured-layout .metric-unit,
-    .configured-layout .wind-from { font-size: calc(19 * var(--metric-scale)); }
+    .configured-layout .metric-unit { font-size: calc(19 * var(--metric-scale)); }
     .configured-layout .metric-tag { font-size: calc(16 * var(--metric-scale)); }
     .configured-layout .metric-subs { gap: calc(12 * var(--metric-scale)); flex-wrap: wrap; }
     .configured-layout .metric-subs dt { font-size: calc(12 * var(--metric-scale)); }
     .configured-layout .metric-subs dd { font-size: calc(22 * var(--metric-scale)); }
     .configured-layout .metric-subs dd small { font-size: calc(14 * var(--metric-scale)); }
     .configured-layout .metric-foot { flex-wrap: wrap; }
-    .configured-layout .metric--wind { --metric-scale: clamp(0.8px, min(0.32cqw, 0.5cqh), 3.5px); }
     .configured-layout .metric-foot .trend { font-size: calc(13 * var(--metric-scale)); }
     .configured-layout .metric-foot .trend-arrow { width: calc(17 * var(--metric-scale)); height: calc(17 * var(--metric-scale)); }
     .configured-layout .metric-foot .trend-delta { font-size: calc(12 * var(--metric-scale)); }
-    .configured-layout .metric--wind .wind-compass { width: calc(72 * var(--metric-scale)); height: calc(72 * var(--metric-scale)); }
-    .configured-layout .wind-arrow { width: calc(44 * var(--metric-scale)); height: calc(44 * var(--metric-scale)); }
-    .configured-layout .wind-cardinal { font-size: calc(12 * var(--metric-scale)); }
     .configured-layout .metric--indoor .metric-body,
     .configured-layout .metric--indoor .metric-subs { width: 100%; }
     .configured-layout .battery-status { font-size: calc(38 * var(--metric-scale)); }
@@ -1180,13 +1140,11 @@ ol { list-style: none; }
 @container weather-tile (max-height:195px){
  .hero-temp{font-size:48px!important}.hero-icon{width:42px!important;height:42px!important}
  .hero-feels{font-size:14px!important;margin-top:5px}.hero-trends .trend{font-size:12px!important}
- .metric-value{font-size:36px!important}.metric-unit,.wind-from{font-size:15px!important}
- .wind-compass{width:46px!important;height:46px!important}.wind-arrow{width:30px!important;height:30px!important}
- .metric-subs dd{font-size:18px!important}.metric-foot .trend{font-size:12px;padding:3px 5px}
+ .metric:not(.metric--wind) .metric-value{font-size:36px!important}.metric:not(.metric--wind) .metric-unit{font-size:15px!important}
+ .metric:not(.metric--wind) .metric-subs dd{font-size:18px!important}.metric-foot .trend{font-size:12px;padding:3px 5px}
  .forecast-day{padding:3px;gap:0}.forecast-dow{font-size:14px}.forecast-icon{width:24px;height:24px}
  .forecast-cond{font-size:12px}.forecast-hi{font-size:22px}.forecast-lo{font-size:17px}.forecast-pop{font-size:12px}
 }
-@media(max-width:600px){.metric--wind .wind-copy{position:absolute;left:0;margin-top:42px}.wind-from{font-size:17px}}
 
 @media(min-width:1025px){
  .dense-layout .hero{grid-template-rows:minmax(0,1fr) 45px}
@@ -1223,7 +1181,6 @@ ol { list-style: none; }
     .display:not(.configured-layout) .metric-head { font-size: min(17px, 10cqw); gap: 6px; }
     .display:not(.configured-layout) .metric-head .icon { width: 18px; height: 18px; flex: none; }
     .display:not(.configured-layout) .metric-value { font-size: min(47px, 30cqw); }
-    .display:not(.configured-layout) .metric--wind .metric-value,
     .display:not(.configured-layout) .metric--rain .metric-value { font-size: min(66px, 28cqw); }
     .display:not(.configured-layout) .metric--pressure .metric-value { font-size: min(47px, 24cqw); }
     .display:not(.configured-layout) .metric--pressure .metric-unit { font-size: min(19px, 11cqw); }
@@ -1239,27 +1196,136 @@ ol { list-style: none; }
     .display:not(.configured-layout) .metric-foot .trend { font-size: 11px; gap: 3px; padding: 4px; }
     .display:not(.configured-layout) .metric-foot .trend-arrow { width: 14px; height: 14px; }
     .display:not(.configured-layout) .metric-foot .trend-delta { font-size: 12px; }
-    .display:not(.configured-layout) .metric--wind .metric-body {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        min-height: 0;
-        margin-bottom: 12px;
+}
+
+/* Wind uses the tile's dimensions in both the default and configured grids. */
+.display .metric.metric--wind {
+    container: wind-tile / inline-size;
+    --wind-speed-size: clamp(1.625rem, 19cqw, 4.5rem);
+    --wind-dial-size: clamp(3rem, 36cqw, 8.5rem);
+    --wind-label-size: clamp(.625rem, 4.5cqw, 1rem);
+}
+.metric--wind .metric-head {
+    gap: .45em;
+    font-size: clamp(.75rem, 5.5cqw, 1.25rem);
+}
+.display .metric--wind .metric-head .icon {
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+}
+.display .metric--wind .metric-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(4px, 3cqw, 16px);
+    margin: 0;
+}
+.wind-reading {
+    display: grid;
+    justify-items: center;
+    gap: .2em;
+    font-size: var(--wind-speed-size);
+}
+.metric--wind .metric-primary { gap: .08em; }
+.display .metric--wind .metric-value { font-size: inherit; }
+.display .metric--wind .metric-unit {
+    padding: 0;
+    font-size: clamp(.625rem, .31em, 1.5rem);
+}
+.wind-from { color: var(--ink-dim); font-size: clamp(.6875rem, .33em, 1.5rem); white-space: nowrap; }
+.wind-from strong { color: var(--ink); }
+.wind-compass {
+    position: relative;
+    width: var(--wind-dial-size);
+    aspect-ratio: 1;
+    font-size: var(--wind-dial-size);
+}
+.wind-compass::before,
+.wind-compass::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+}
+.wind-compass::before { inset: 10%; border: .036em solid rgba(173, 215, 239, .42); }
+.wind-compass::after { inset: 27%; border: 1px solid rgba(173, 215, 239, .15); }
+.wind-cardinal {
+    position: absolute;
+    z-index: 1;
+    color: var(--ink);
+    font-size: max(.5rem, .125em);
+    font-weight: 700;
+    line-height: 1;
+}
+.wind-cardinal--n { top: 0; left: 50%; transform: translateX(-50%); }
+.wind-cardinal--e { right: 0; top: 50%; transform: translateY(-50%); }
+.wind-cardinal--s { bottom: 0; left: 50%; transform: translateX(-50%); }
+.wind-cardinal--w { left: 0; top: 50%; transform: translateY(-50%); }
+.wind-tick { position: absolute; width: 6%; height: max(1px, .015em); background: rgba(215, 236, 247, .56); }
+.wind-tick--ne { top: 24%; right: 23%; transform: rotate(-45deg); }
+.wind-tick--se { right: 23%; bottom: 24%; transform: rotate(45deg); }
+.wind-tick--sw { left: 23%; bottom: 24%; transform: rotate(-45deg); }
+.wind-tick--nw { top: 24%; left: 23%; transform: rotate(45deg); }
+.wind-arrow { position: absolute; z-index: 2; top: 50%; left: 50%; width: 49%; height: 49%; color: var(--accent); }
+.display .metric--wind .metric-foot {
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: 0;
+    gap: 4px 8px;
+}
+.display .metric--wind .metric-subs {
+    flex: 1 0 auto;
+    justify-content: space-between;
+    gap: clamp(4px, 4cqw, 20px);
+}
+.display .metric--wind .metric-subs dt { font-size: var(--wind-label-size); }
+.display .metric--wind .metric-subs dd { font-size: calc(1.75 * var(--wind-label-size)); line-height: 1.1; }
+.display .metric--wind .metric-foot .trend {
+    margin-left: auto;
+    padding: .3em .65em;
+    gap: .35em;
+    font-size: var(--wind-label-size);
+}
+.display .metric--wind .trend-arrow { width: 1.1em; height: 1.1em; }
+.display .metric--wind .trend-delta { font-size: inherit; }
+
+@media (min-width: 1025px) {
+    .display .metric.metric--wind {
+        container-type: size;
+        --wind-speed-size: clamp(1.5rem, min(20cqw, 38cqh), 6rem);
+        --wind-dial-size: clamp(2.5rem, min(43cqw, 54cqh), 12rem);
+        --wind-label-size: clamp(.625rem, min(4.8cqw, 8cqh), 1rem);
     }
-    .display:not(.configured-layout) .metric--wind .metric-unit { padding-top: 0; }
-    .display:not(.configured-layout) .wind-copy { margin-top: 0; }
-    .display:not(.configured-layout) .wind-from { font-size: 17px; }
-    .display:not(.configured-layout) .wind-compass {
-        position: relative;
-        top: auto;
-        right: auto;
-        grid-column: 2;
-        grid-row: 1 / 3;
-        width: min(132px, 36cqw);
-        height: min(132px, 36cqw);
-        margin-right: 8px;
+    .display .metric--wind .metric-head { font-size: clamp(.6875rem, min(5.5cqw, 10cqh), 1.25rem); }
+}
+@container wind-tile (width >= 330px) {
+    .display .metric--wind .metric-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wind-compass { justify-self: center; }
+}
+@container wind-tile (aspect-ratio < 4/5) and (height >= 235px) {
+    .display .metric--wind .metric-body {
+        grid-template-columns: 1fr;
+        align-content: center;
+        justify-items: center;
+        gap: clamp(10px, 4cqh, 28px);
     }
-    .display:not(.configured-layout) .wind-arrow { width: 48px; height: 48px; }
+    .wind-reading { font-size: clamp(2rem, min(28cqw, 21cqh), 6rem); }
+    .wind-compass { width: min(66cqw, 37cqh, 12rem); font-size: min(66cqw, 37cqh, 12rem); }
+}
+@container wind-tile (height <= 155px) {
+    .display .metric--wind .metric-body { column-gap: 4px; }
+    .wind-reading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: center;
+        gap: 0 .14em;
+    }
+    .wind-compass { width: min(var(--wind-dial-size), 38cqh); font-size: min(var(--wind-dial-size), 38cqh); }
+    .display .metric--wind .metric-foot { gap: 2px 4px; }
+    .display .metric--wind .metric-subs { gap: 4px; }
+    .display .metric--wind .metric-foot .trend { padding-block: .15em; }
 }
 
 /* Darken OSM cartography only; do not recolor precipitation or provider credits. */
