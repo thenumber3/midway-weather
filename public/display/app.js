@@ -164,6 +164,9 @@
     }
 
     function updateWind(model) {
+        var average = $('wind-avg10-stat');
+        if (average) average.hidden = get(model, 'observation.wind.avg_10m') == null;
+
         var dir = get(model, 'observation.wind.direction');
         var arrow = $('wind-arrow');
         if (arrow && dir != null) {

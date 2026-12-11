@@ -64,13 +64,13 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="apple-touch-icon" href="{{ asset('icons/apple-touch-icon.png') }}" sizes="180x180">
     <link rel="stylesheet" href="{{ asset('vendor/leaflet/leaflet.css') }}?v=2">
-    <link rel="stylesheet" href="{{ asset('display/app.css') }}?v=21">
+    <link rel="stylesheet" href="{{ asset('display/app.css') }}?v=22">
 
     @if ($themeStylesheet = $get('theme_catalog.'.$get('seasonal_theme', 'default').'.stylesheet'))
     <link id="seasonal-theme-stylesheet" rel="stylesheet" href="{{ $themeStylesheet }}">
     @endif
 
-    <link rel="stylesheet" href="{{ asset('display/atmosphere.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('display/atmosphere.css') }}?v=2">
     <script defer src="{{ asset('display/atmosphere.js') }}?v=1"></script>
 
     {{-- The whole view model, embedded for the JS to hydrate its state without
@@ -79,12 +79,12 @@
     <script id="bootstrap-data" type="application/json">{!! json_encode($display, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) !!}</script>
 
     <script defer src="{{ asset('vendor/leaflet/leaflet.js') }}?v=2"></script>
-    <script defer src="{{ asset('display/app.js') }}?v=16"></script>
+    <script defer src="{{ asset('display/app.js') }}?v=17"></script>
     @unless ($adminPreview ?? false)
     <script id="pwa-client"
             defer
             src="{{ asset('display/pwa.js') }}?v=6"
-            data-service-worker-url="{{ asset('service-worker.js') }}?v=20"
+            data-service-worker-url="{{ asset('service-worker.js') }}?v=21"
             data-preview-mode="{{ $pwaPreview }}"></script>
     @endunless
 </head>

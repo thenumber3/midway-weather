@@ -52,9 +52,9 @@ final class DisplayEndpointsTest extends TestCase
             ->assertOk()
             ->assertSee('href="https://example.test/midway-weather/public/favicon.ico"', false)
             ->assertSee('href="https://example.test/midway-weather/public/vendor/leaflet/leaflet.css?v=2"', false)
-            ->assertSee('href="https://example.test/midway-weather/public/display/app.css?v=21"', false)
+            ->assertSee('href="https://example.test/midway-weather/public/display/app.css?v=22"', false)
             ->assertSee('src="https://example.test/midway-weather/public/vendor/leaflet/leaflet.js?v=2"', false)
-            ->assertSee('src="https://example.test/midway-weather/public/display/app.js?v=16"', false)
+            ->assertSee('src="https://example.test/midway-weather/public/display/app.js?v=17"', false)
             ->assertSee('data-weather-url="https://example.test/midway-weather/public/api/display/weather"', false)
             ->assertSee('data-leaflet-images-url="https://example.test/midway-weather/public/vendor/leaflet/images/"', false);
     }
@@ -249,6 +249,36 @@ final class DisplayEndpointsTest extends TestCase
         $this->assertStringContainsString("setAttribute('data-temperature-mood', mood)", $script);
         $this->assertStringContainsString('updateTemperatureMood(model);', $script);
         $this->assertStringNotContainsString('window.location.reload', $script);
+    }
+
+    public function test_wind_average_uses_the_last_ten_minutes_of_readings_from_the_same_device(): void
+    {
+        $now = CarbonImmutable::now('UTC')->startOfMinute();
+        $this->storeObservation($now->subMinutes(11), ['wind_speed' => 90]);
+        $this->storeObservation($now->subMinutes(10), ['wind_speed' => 0]);
+        $this->storeObservation($now->subMinutes(8), ['wind_speed' => 60, 'device_mac' => 'AA:BB:CC:DD:EE:00']);
+        $this->storeObservation($now->subMinutes(5), ['wind_speed' => null]);
+        $this->storeObservation($now, ['wind_speed' => 12, 'wind_speed_avg_10m' => null]);
+
+        $this->getJson('/api/display/weather')->assertOk()->assertJsonPath('observation.wind.avg_10m', 6);
+        $this->get('/')->assertOk()->assertSee('data-bind="observation.wind.avg_10m" data-fmt="speed">6</span>', false);
+    }
+
+    public function test_station_reported_calm_average_takes_precedence_over_sample_average(): void
+    {
+        $now = CarbonImmutable::now('UTC');
+        $this->storeObservation($now->subMinutes(5), ['wind_speed' => 12]);
+        $this->storeObservation($now, ['wind_speed' => 10, 'wind_speed_avg_10m' => 0]);
+
+        $this->getJson('/api/display/weather')->assertOk()->assertJsonPath('observation.wind.avg_10m', 0);
+    }
+
+    public function test_wind_average_stays_hidden_when_only_one_speed_is_available(): void
+    {
+        $this->storeObservation(CarbonImmutable::now('UTC'), ['wind_speed_avg_10m' => null]);
+
+        $this->getJson('/api/display/weather')->assertOk()->assertJsonPath('observation.wind.avg_10m', null);
+        $this->get('/')->assertOk()->assertSee('id="wind-avg10-stat"  hidden', false);
     }
 
     public function test_the_json_endpoint_is_not_cacheable_by_the_browser(): void

@@ -228,10 +228,3 @@ html[data-atmos-level]:not([data-atmos-level="off"]) .display > .topbar {
     border-color: var(--at-text-accent);
     box-shadow: inset 0 0 0 1px #d9f1ff19;
 }
-
-@media (max-width: 600px) {
-    html[data-atmos-level]:not([data-atmos-level="off"]) .metric--wind .wind-copy {
-        top: clamp(52px, 12vw, 66px);
-        margin-top: 0;
-    }
-}
