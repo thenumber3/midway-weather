@@ -26,7 +26,7 @@ The mobile layout stacks current conditions, the map, and station readings in a 
 - **Your own station observations.** Outdoor temperature, feels-like temperature, daily high and low, dew point, humidity, wind direction and gusts, rainfall, pressure, UV, solar radiation, indoor conditions, and battery status where your station supplies them.
 - **Configurable sensor readings.** Bind verified Ambient measurement channels to named tiles, with temperature unit conversion, observation freshness, and available recent history. See [sensor tiles and providers](docs/providers.md#explicit-sensor-tile-publication).
 - **The direction things are heading.** Recent-history sparklines and changes in temperature, humidity, wind, and pressure, backed by local observation history.
-- **The week ahead.** A seven-day Open-Meteo forecast with conditions, high/low temperatures, and precipitation probability.
+- **The week ahead.** Each Open-Meteo forecast card shows the month and day alongside Today or the weekday, plus conditions, highs, lows, and precipitation chances.
 - **Weather around you.** A Leaflet map with keyless OpenStreetMap base tiles (optional Stadia, MapTiler, or Mapbox) and an optional latest-frame RainViewer radar overlay. Choose the provider and preview its setup, location, zoom, and framing in admin.
 - **A heading that feels like home.** Set your own dashboard title and subtitle, hide the subtitle, and choose a fixed weather icon or keep the weather/time-of-day icon. This personalizes the display without renaming Midway Weather.
 - **A layout that fits your household.** Enable, disable, reorder, and resize supported tiles, with desktop and mobile draft previews before saving.
@@ -92,6 +92,12 @@ The server collects and stores the weather independently of any open browser. If
 The application uses **Laravel 13, PHP, SQLite, Blade, vanilla JavaScript, CSS, and locally bundled Leaflet**. There is no frontend build step, Redis requirement, or queue worker requirement with the example configuration. Node.js is used for contract validation during development and CI.
 
 Read the [architecture guide](docs/architecture.md) for collection, persistence, public APIs, and extension points.
+
+## Reading the forecast
+
+![Seven demo forecast cards from Today 12/27 through Sat 1/2](docs/screenshots/forecast-dates.webp)
+
+The seven-day view keeps each date next to its weekday. On phones, the first four cards stack the date below the label. Dates follow the station’s calendar even when the browser is in a different time zone. These examples use synthetic demo data.
 
 ## Try it locally
 

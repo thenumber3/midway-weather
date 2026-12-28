@@ -52,7 +52,7 @@ final class DisplayEndpointsTest extends TestCase
             ->assertOk()
             ->assertSee('href="https://example.test/midway-weather/public/favicon.ico"', false)
             ->assertSee('href="https://example.test/midway-weather/public/vendor/leaflet/leaflet.css?v=2"', false)
-            ->assertSee('href="https://example.test/midway-weather/public/display/app.css?v=22"', false)
+            ->assertSee('href="https://example.test/midway-weather/public/display/app.css?v=23"', false)
             ->assertSee('src="https://example.test/midway-weather/public/vendor/leaflet/leaflet.js?v=2"', false)
             ->assertSee('src="https://example.test/midway-weather/public/display/app.js?v=17"', false)
             ->assertSee('data-weather-url="https://example.test/midway-weather/public/api/display/weather"', false)
