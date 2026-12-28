@@ -1,5 +1,13 @@
 # Screenshot tour
 
+## Forecast dates
+
+These examples use synthetic weather data from the local demo. The forecast spans New Year’s Day.
+
+![Seven dated forecast cards on a desktop](forecast-dates.webp)
+
+<img src="forecast-dates-mobile.webp" alt="Four forecast days on a phone with dates below the weekday labels" width="350">
+
 ## Atmosphere 2.0
 
 These captures were rendered from the public repository in a local demo installation using synthetic weather data.

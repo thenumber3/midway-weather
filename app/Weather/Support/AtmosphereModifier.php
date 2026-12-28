@@ -39,8 +39,12 @@ final class AtmosphereModifier
             return ['kind' => $base[0], 'severity' => $base[1]];
         }
 
-        if ($rate >= 0.30) return ['kind' => 'heavy-rain', 'severity' => max($base[1], 0.8)];
-        if ($rate >= 0.08) return ['kind' => 'rain', 'severity' => max($base[1], 0.65)];
+        if ($rate >= 0.30) {
+            return ['kind' => 'heavy-rain', 'severity' => max($base[1], 0.8)];
+        }
+        if ($rate >= 0.08) {
+            return ['kind' => 'rain', 'severity' => max($base[1], 0.65)];
+        }
 
         return ['kind' => 'light-rain', 'severity' => max($base[1], 0.5)];
     }

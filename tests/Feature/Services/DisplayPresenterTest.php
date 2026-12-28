@@ -187,6 +187,7 @@ final class DisplayPresenterTest extends TestCase
     public function test_sparklines_expose_geometry_for_each_series(): void
     {
         $now = CarbonImmutable::parse('2026-07-21T17:00:00Z');
+        $this->travelTo($now);
         // Two points an hour apart so a line (not just a dot) is produced.
         $this->storeObservation($now->subMinutes(60), ['temperature' => 70.0, 'pressure_relative' => 30.0, 'humidity' => 55, 'wind_speed' => 3.0]);
         $this->storeObservation($now->subMinutes(5), ['temperature' => 78.0, 'pressure_relative' => 29.9, 'humidity' => 60, 'wind_speed' => 6.0]);

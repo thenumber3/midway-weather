@@ -4,10 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\CollectionStatus;
 use App\Support\ReleaseIdentity;
-use App\Weather\Presentation\Atmosphere;
 use App\Weather\Configuration\Basemap;
 use App\Weather\Configuration\WeatherSettings;
 use App\Weather\Configuration\WeatherSources;
+use App\Weather\Presentation\Atmosphere;
 use App\Weather\Services\DisplayPresenter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;

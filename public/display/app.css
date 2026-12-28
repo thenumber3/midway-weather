@@ -938,8 +938,15 @@ ol { list-style: none; }
     .forecast-day {
         min-width: 0;
         overflow: hidden;
-        padding: 10px 6px 8px;
+        padding: 10px 2px 8px;
     }
+
+    .forecast-day { grid-template-columns: minmax(0, 1fr); }
+    .forecast-dow { width: min-content; font-size: clamp(14px, 2.2vw, 19px); }
+    .forecast-temps { gap: 3px; }
+    .forecast-cond { font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+    .forecast-hi { font-size: min(2.95vw, 28px); }
+    .forecast-lo { font-size: min(2.25vw, 21px); }
 
     /* Trim the largest soft shadows on mobile (cheaper repaints on the Pi /
        low-power phones) without altering colour or card identity. */
@@ -977,15 +984,13 @@ ol { list-style: none; }
         padding: 8px 2px 6px;
     }
     .forecast-day:nth-child(n + 5) { display: none; }
-    .forecast-dow { font-size: 14px; letter-spacing: -0.025em; white-space: nowrap; }
-    .forecast-day:nth-child(2) .forecast-dow { font-size: 0; }
-    .forecast-day:nth-child(2) .forecast-dow::after { content: "Tomorrow"; font-size: 14px; }
+    .forecast-dow { font-size: 14px; letter-spacing: -0.025em; }
     .forecast-icon { width: 44px; height: 44px; }
     .forecast-cond {
         min-height: 2.1em;
         display: grid;
         place-items: center;
-        font-size: 12px;
+        font-size: clamp(10px, 2.8vw, 12px); letter-spacing: -0.025em;
         white-space: normal;
     }
     .forecast-temps { gap: 3px; }

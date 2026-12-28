@@ -109,7 +109,7 @@ final class MobileLayoutTest extends TestCase
 
         $this->assertIsString($css);
         $this->assertStringContainsString('content: attr(data-phone-label)', $css);
-        $this->assertStringContainsString('content: "Tomorrow"', $css);
+        $this->assertStringNotContainsString('content: "Tomorrow"', $css);
         $this->assertStringContainsString('repeat(var(--forecast-day-count, 7), minmax(0, 1fr))', $css);
     }
 
@@ -123,6 +123,19 @@ final class MobileLayoutTest extends TestCase
             '/\\.metric--indoor,\\s*\\.metric--battery\\s*\\{\\s*grid-column:\\s*1\\s*\\/\\s*-1;\\s*\\}/',
             $css,
         );
+    }
+
+    public function test_forecast_labels_keep_calendar_dates_across_new_year_on_initial_render_and_poll(): void
+    {
+        $today = CarbonImmutable::parse('2026-12-31 20:00', 'America/New_York');
+        $this->travelTo($today);
+        $this->storeForecastDay($today->startOfDay());
+        $this->storeForecastDay($today->addDay()->startOfDay());
+
+        $this->get('/display/weather')->assertOk()->assertSeeInOrder(['Today 12/31', 'Fri 1/1']);
+        $this->getJson('/api/display/weather')->assertOk()
+            ->assertJsonPath('forecast.days.0.day_label', 'Today 12/31')
+            ->assertJsonPath('forecast.days.1.day_label', 'Fri 1/1');
     }
 
     public function test_forecast_heading_and_grid_reflect_available_day_count(): void

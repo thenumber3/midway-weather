@@ -24,7 +24,7 @@ Describe the household/display problem, the outcome you want, and a concrete exa
 1. Fork the repository and create a focused branch from `main`.
 2. Follow the [local setup guide](README.md#try-it-locally) using a disposable database and demo data. Create `.env` and the SQLite file before `composer install`.
 3. Reuse the existing presenter, settings registry, tile partials, and provider patterns. Include a targeted test when changing behavior; update relevant documentation.
-4. Run `npm ci`, `bash scripts/test.sh`, and `./vendor/bin/pint --test` for application changes. The [operations guide](docs/operations.md#developer-validation) explains the separately gated inherited sparkline test. Documentation-only changes need link and example validation.
+4. Run `npm ci`, `bash scripts/test.sh`, and `./vendor/bin/pint --test` for application changes. See [developer validation](docs/operations.md#developer-validation) for setup. Documentation-only changes need link and example validation.
 5. For UI changes, inspect desktop and mobile rendering and include sanitized screenshots. Keep weather/map attribution visible.
 6. Open the PR against `main`, describing the problem, resulting behavior, validation, and any limitations. Keep runtime data, secrets, generated dependencies, and unrelated changes out of the diff.
 

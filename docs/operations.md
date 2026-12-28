@@ -63,7 +63,7 @@ bash scripts/test.sh
 ./vendor/bin/pint --test
 ```
 
-Use a disposable application key and database. Tests must not target a live database. The test script separately gates an inherited time-sensitive `DisplayPresenterTest::test_sparklines_expose_geometry_for_each_series` assertion: fixture timestamps and the recent-observation query use different clocks. It accepts only that known assertion, not arbitrary failures. A successful script run should not be described as every individual test passing if it reports the accepted baseline failure.
+Use a disposable application key and database. Tests must not target a live database.
 
 Additional inspection commands:
 

@@ -65,8 +65,7 @@ production metadata. `/up` and all existing routes remain unchanged.
 
 Install locked PHP dependencies and run `npm ci`, then `bash scripts/test.sh`.
 Use only an in-memory or disposable database. The regression script includes
-schema and semantic validation of actual application HTTP responses, plus the
-separately gated inherited sparkline-clock assertion described in
+schema and semantic validation of actual application HTTP responses. See
 [developer validation](../operations.md#developer-validation).
 
 For a self-hosted instance, `bash scripts/smoke-contracts.sh https://your-weather-host`

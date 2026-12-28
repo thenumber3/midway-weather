@@ -405,7 +405,7 @@ class DisplayPresenter
 
             return [
                 'date' => $dateString,
-                'day_label' => $isToday ? 'Today' : $day->date->format('D'),
+                'day_label' => ($isToday ? 'Today' : $day->date->format('D')).' '.$day->date->format('n/j'),
                 'day_full' => $day->date->format('l'),
                 'is_today' => $isToday,
                 'weather_code' => $day->weather_code,
